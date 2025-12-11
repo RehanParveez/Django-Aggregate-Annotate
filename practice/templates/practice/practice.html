@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggregation practice</title>
+</head>
+<body>
+    <h2>products with category</h2>
+    {% for p in products_with_category %}
+    {{ p.name}} {{p.category.name}}<br>
+    {% endfor %}
+
+    <hr>
+    <br>
+
+    <h2>products with tags</h2>
+    {% for p in products_with_tags %}
+       {{ p.name }}
+       {% for t in p.tags.all %}
+           {{ t.name }}
+       {% empty %}
+          No tags
+       {% endfor %}
+       <br>
+    {% endfor %}
+
+    <h2>
+    <br>
+
+    <h2>aggregation practice</h2>
+    TotalPrice: {{ total_price }}<br>
+    AvgPrice: {{ avg_price }}<br>
+    MaxPrice: {{ max_price }}<br>
+    MinPrice: {{ min_price }}<br>
+    TotalProducts: {{ total_products }}<br>
+
+    <hr>
+
+    <h2>category wise count</h2>
+    {% for c in category_counts %}
+      {{ c.name}} {{ c.product_count }}products<br>
+    {% endfor %}
+       
+</body>
+</html>
